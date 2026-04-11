@@ -1,432 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Real Impact</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Georgia, serif; background: #F8F4EA; }
 
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  .page { width: 100%; background: #F8F4EA; font-family: var(--font-sans); }
+    .nav {
+      padding: 0 48px; display: flex; align-items: center;
+      justify-content: space-between; background: #0D1B2A;
+      border-bottom: 0.5px solid #1A2E42; position: relative; z-index: 100;
+    }
+    .nav-logo { font-size: 13px; font-weight: 500; color: #E8D5A3; letter-spacing: 0.1em; text-transform: uppercase; padding: 20px 0; }
+    .nav-right { display: flex; }
+    .nav-item { position: relative; }
+    .nav-btn {
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #7A9AB8; background: none; border: none; cursor: pointer;
+      padding: 20px; display: flex; align-items: center; gap: 5px;
+      font-family: Georgia, serif; transition: color 0.15s;
+    }
+    .nav-btn:hover, .nav-btn.active { color: #E8D5A3; }
+    .nav-caret { width: 0; height: 0; border-left: 3px solid transparent; border-right: 3px solid transparent; border-top: 4px solid currentColor; display: inline-block; transition: transform 0.2s; }
+    .nav-btn.active .nav-caret { transform: rotate(180deg); }
+    .dropdown { display: none; position: absolute; top: 100%; left: 0; min-width: 200px; background: #0D1B2A; border: 0.5px solid #1A2E42; border-top: none; z-index: 200; }
+    .dropdown.open { display: block; }
+    .dropdown-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #3A5470; padding: 12px 20px 6px; display: block; font-weight: 500; }
+    .dropdown-item { display: block; padding: 13px 20px; font-size: 12px; color: #7A9AB8; border-bottom: 0.5px solid #1A2E42; cursor: pointer; transition: background 0.1s, color 0.1s; letter-spacing: 0.03em; }
+    .dropdown-item:last-child { border-bottom: none; }
+    .dropdown-item:hover { background: #142233; color: #E8D5A3; }
 
-  .nav {
-    padding: 0 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #0D1B2A;
-    border-bottom: 0.5px solid #1A2E42;
-    position: relative;
-    z-index: 100;
-  }
-  .nav-logo {
-    font-size: 13px;
-    font-weight: 500;
-    color: #E8D5A3;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-family: var(--font-serif);
-    padding: 20px 0;
-  }
-  .nav-right { display: flex; }
-  .nav-item { position: relative; }
-  .nav-btn {
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #7A9AB8;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 20px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-family: var(--font-sans);
-    transition: color 0.15s;
-  }
-  .nav-btn:hover, .nav-btn.active { color: #E8D5A3; }
-  .nav-caret {
-    width: 0; height: 0;
-    border-left: 3px solid transparent;
-    border-right: 3px solid transparent;
-    border-top: 4px solid currentColor;
-    display: inline-block;
-    transition: transform 0.2s;
-  }
-  .nav-btn.active .nav-caret { transform: rotate(180deg); }
+    .hero-img { width: 100%; height: 200px; border-bottom: 0.5px solid #D6CEBC; background: #EAE4D6; background-image: repeating-linear-gradient(45deg, transparent, transparent 14px, rgba(13,27,42,0.04) 14px, rgba(13,27,42,0.04) 28px); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; }
+    .hero-img-label { font-size: 12px; color: #B0A890; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+    .hero-img-sub { font-size: 11px; color: #C8C0A8; letter-spacing: 0.03em; }
 
-  .dropdown {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    min-width: 200px;
-    background: #0D1B2A;
-    border: 0.5px solid #1A2E42;
-    border-top: none;
-    z-index: 200;
-  }
-  .dropdown.open { display: block; }
-  .dropdown-label {
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #3A5470;
-    padding: 12px 20px 6px;
-    display: block;
-    font-weight: 500;
-  }
-  .dropdown-item {
-    display: block;
-    padding: 13px 20px;
-    font-size: 12px;
-    color: #7A9AB8;
-    border-bottom: 0.5px solid #1A2E42;
-    cursor: pointer;
-    transition: background 0.1s, color 0.1s;
-    letter-spacing: 0.03em;
-  }
-  .dropdown-item:last-child { border-bottom: none; }
-  .dropdown-item:hover { background: #142233; color: #E8D5A3; }
+    .currently-strip { background: #0D1B2A; border-bottom: 0.5px solid #1A2E42; padding: 13px 48px; display: flex; align-items: center; gap: 14px; }
+    .strip-dot { width: 6px; height: 6px; border-radius: 50%; background: #C9A84C; flex-shrink: 0; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .strip-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #3A5470; font-weight: 500; }
+    .strip-text { font-size: 12px; color: #7A9AB8; letter-spacing: 0.02em; }
+    .strip-text em { color: #E8D5A3; font-style: normal; }
 
-  .hero-img {
-    width: 100%;
-    height: 200px;
-    border-bottom: 0.5px solid #D6CEBC;
-    background: #EAE4D6;
-    background-image: repeating-linear-gradient(
-      45deg, transparent, transparent 14px,
-      rgba(13,27,42,0.04) 14px, rgba(13,27,42,0.04) 28px
-    );
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .hero-img-label { font-size: 12px; color: #B0A890; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
-  .hero-img-sub { font-size: 11px; color: #C8C0A8; letter-spacing: 0.03em; }
+    .hero { padding: 68px 48px 64px; border-bottom: 0.5px solid #D6CEBC; background: #F8F4EA; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
+    .hero-left { display: flex; flex-direction: column; gap: 20px; }
+    .hero-eyebrow { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #C9A84C; font-weight: 500; }
+    .hero-name { font-size: 40px; font-weight: 500; color: #0D1B2A; letter-spacing: -0.02em; line-height: 1.1; }
+    .hero-name span { color: #1A4A7A; }
+    .hero-philosophy { font-size: 14px; font-style: italic; color: #9A8E78; border-left: 1.5px solid #C9A84C; padding-left: 14px; line-height: 1.7; }
+    .hero-tagline { font-size: 14px; color: #5A6672; line-height: 1.8; max-width: 400px; }
+    .hero-tagline em { color: #0D1B2A; font-style: italic; }
+    .btn-navy { align-self: flex-start; padding: 12px 28px; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; background: transparent; color: #0D1B2A; border: 0.5px solid #0D1B2A; border-radius: 1px; cursor: pointer; transition: background 0.15s; font-family: Georgia, serif; }
+    .btn-navy:hover { background: rgba(13,27,42,0.06); }
 
-  .currently-strip {
-    background: #0D1B2A;
-    border-bottom: 0.5px solid #1A2E42;
-    padding: 13px 48px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .strip-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: #C9A84C;
-    flex-shrink: 0;
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-  .strip-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #3A5470; font-weight: 500; }
-  .strip-text { font-size: 12px; color: #7A9AB8; letter-spacing: 0.02em; }
-  .strip-text em { color: #E8D5A3; font-style: normal; }
+    .hero-right { display: flex; flex-direction: column; gap: 20px; padding-left: 48px; border-left: 0.5px solid #D6CEBC; }
+    .stat { display: flex; flex-direction: column; gap: 4px; }
+    .stat-num { font-size: 30px; font-weight: 500; color: #0D1B2A; letter-spacing: -0.02em; }
+    .stat-label { font-size: 11px; color: #9A9280; letter-spacing: 0.08em; text-transform: uppercase; }
+    .stat-divider { width: 24px; height: 0.5px; background: #D6CEBC; }
 
-  .hero {
-    padding: 68px 48px 64px;
-    border-bottom: 0.5px solid #D6CEBC;
-    background: #F8F4EA;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: end;
-  }
-  .hero-left { display: flex; flex-direction: column; gap: 20px; }
-  .hero-eyebrow { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #C9A84C; font-weight: 500; }
-  .hero-name {
-    font-size: 40px;
-    font-weight: 500;
-    color: #0D1B2A;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    font-family: var(--font-serif);
-  }
-  .hero-name span { color: #1A4A7A; }
-  .hero-philosophy {
-    font-size: 14px;
-    font-style: italic;
-    color: #9A8E78;
-    font-family: var(--font-serif);
-    border-left: 1.5px solid #C9A84C;
-    padding-left: 14px;
-    line-height: 1.7;
-  }
-  .hero-tagline { font-size: 14px; color: #5A6672; line-height: 1.8; max-width: 400px; }
-  .hero-tagline em { color: #0D1B2A; font-style: italic; font-family: var(--font-serif); }
-  .btn-navy {
-    align-self: flex-start;
-    padding: 12px 28px;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    background: transparent;
-    color: #0D1B2A;
-    border: 0.5px solid #0D1B2A;
-    border-radius: 1px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .btn-navy:hover { background: rgba(13,27,42,0.06); }
+    .section { padding: 52px 48px; border-bottom: 0.5px solid #D6CEBC; background: #F8F4EA; }
+    .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 0.5px solid #D6CEBC; }
+    .section-label { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #9A9280; }
+    .section-link { font-size: 10px; letter-spacing: 0.06em; color: #1A4A7A; cursor: pointer; text-transform: uppercase; text-decoration: none; }
+    .section-link:hover { color: #0D1B2A; }
 
-  .hero-right {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding-left: 48px;
-    border-left: 0.5px solid #D6CEBC;
-  }
-  .stat { display: flex; flex-direction: column; gap: 4px; }
-  .stat-num { font-size: 30px; font-weight: 500; color: #0D1B2A; letter-spacing: -0.02em; font-family: var(--font-serif); }
-  .stat-label { font-size: 11px; color: #9A9280; letter-spacing: 0.08em; text-transform: uppercase; }
-  .stat-divider { width: 24px; height: 0.5px; background: #D6CEBC; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: #D6CEBC; border: 0.5px solid #D6CEBC; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1px; background: #D6CEBC; border: 0.5px solid #D6CEBC; }
 
-  .section { padding: 52px 48px; border-bottom: 0.5px solid #D6CEBC; background: #F8F4EA; }
-  .section-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 28px;
-    padding-bottom: 16px;
-    border-bottom: 0.5px solid #D6CEBC;
-  }
-  .section-label { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #9A9280; }
-  .section-link { font-size: 10px; letter-spacing: 0.06em; color: #1A4A7A; cursor: pointer; text-transform: uppercase; }
-  .section-link:hover { color: #0D1B2A; }
+    .card { background: #F8F4EA; padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; transition: background 0.15s; }
+    .card:hover { background: #F0EAD8; }
+    .card-eyebrow { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #9A9280; font-weight: 500; }
+    .card h3 { font-size: 15px; font-weight: 500; color: #0D1B2A; line-height: 1.3; }
+    .card p { font-size: 13px; color: #6A6258; line-height: 1.65; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .tag { font-size: 10px; letter-spacing: 0.05em; padding: 3px 10px; background: #EDE7D8; color: #5A4E36; border-radius: 1px; font-weight: 500; }
+    .tag.placeholder { opacity: 0.4; font-style: italic; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+    .card-meta { font-size: 11px; color: #B0A890; letter-spacing: 0.04em; }
+    .card-arrow { font-size: 12px; color: #1A4A7A; }
 
-  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: #D6CEBC; border: 0.5px solid #D6CEBC; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1px; background: #D6CEBC; border: 0.5px solid #D6CEBC; }
+    .impact-list { display: flex; flex-direction: column; gap: 1px; background: #D6CEBC; border: 0.5px solid #D6CEBC; }
+    .impact-item { display: flex; align-items: flex-start; gap: 24px; padding: 24px; background: #F8F4EA; cursor: pointer; transition: background 0.15s; }
+    .impact-item:hover { background: #F0EAD8; }
+    .impact-num { font-size: 11px; color: #C9A84C; letter-spacing: 0.06em; min-width: 24px; padding-top: 2px; font-weight: 500; }
+    .impact-body { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .impact-body h4 { font-size: 14px; font-weight: 500; color: #0D1B2A; }
+    .impact-body p { font-size: 13px; color: #6A6258; line-height: 1.55; }
+    .impact-pill { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 1px; align-self: flex-start; margin-top: 2px; white-space: nowrap; }
+    .pill-os { background: #E8E0CC; color: #5A4A20; }
+    .pill-community { background: #D8EAD8; color: #1C4A2A; }
+    .pill-research { background: #D8E0F0; color: #0D2050; }
 
-  .card { background: #F8F4EA; padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; transition: background 0.15s; }
-  .card:hover { background: #F0EAD8; }
-  .card-eyebrow { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #9A9280; font-weight: 500; }
-  .card h3 { font-size: 15px; font-weight: 500; color: #0D1B2A; line-height: 1.3; font-family: var(--font-serif); }
-  .card p { font-size: 13px; color: #6A6258; line-height: 1.65; }
-  .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
-  .tag { font-size: 10px; letter-spacing: 0.05em; padding: 3px 10px; background: #EDE7D8; color: #5A4E36; border-radius: 1px; font-weight: 500; }
-  .tag.placeholder { opacity: 0.4; font-style: italic; }
-  .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
-  .card-meta { font-size: 11px; color: #B0A890; letter-spacing: 0.04em; }
-  .card-arrow { font-size: 12px; color: #1A4A7A; }
+    .footer { padding: 52px 48px; background: #0D1B2A; border-top: 0.5px solid #1A2E42; display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+    .footer-desc { font-size: 13px; color: #3A5470; line-height: 1.7; max-width: 340px; }
+    .footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+    .footer-link { font-size: 12px; color: #4A6A88; letter-spacing: 0.04em; cursor: pointer; transition: color 0.15s; text-decoration: none; }
+    .footer-link:hover { color: #E8D5A3; }
+    .about-btn { padding: 12px 28px; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; background: transparent; color: #E8D5A3; border: 0.5px solid #2A4A64; border-radius: 1px; cursor: pointer; transition: border-color 0.15s; font-family: Georgia, serif; }
+    .about-btn:hover { border-color: #E8D5A3; }
+    .footer-copy { font-size: 11px; color: #2A4060; letter-spacing: 0.06em; }
 
-  .impact-list { display: flex; flex-direction: column; gap: 1px; background: #D6CEBC; border: 0.5px solid #D6CEBC; }
-  .impact-item { display: flex; align-items: flex-start; gap: 24px; padding: 24px; background: #F8F4EA; cursor: pointer; transition: background 0.15s; }
-  .impact-item:hover { background: #F0EAD8; }
-  .impact-num { font-size: 11px; color: #C9A84C; letter-spacing: 0.06em; min-width: 24px; padding-top: 2px; font-weight: 500; font-family: var(--font-serif); }
-  .impact-body { flex: 1; display: flex; flex-direction: column; gap: 5px; }
-  .impact-body h4 { font-size: 14px; font-weight: 500; color: #0D1B2A; font-family: var(--font-serif); }
-  .impact-body p { font-size: 13px; color: #6A6258; line-height: 1.55; }
-  .impact-pill { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 1px; align-self: flex-start; margin-top: 2px; white-space: nowrap; }
-  .pill-os { background: #E8E0CC; color: #5A4A20; }
-  .pill-community { background: #D8EAD8; color: #1C4A2A; }
-  .pill-research { background: #D8E0F0; color: #0D2050; }
+    @media (max-width: 768px) {
+      .nav { padding: 0 20px; }
+      .hero { grid-template-columns: 1fr; padding: 40px 20px; }
+      .hero-right { padding-left: 0; border-left: none; border-top: 0.5px solid #D6CEBC; padding-top: 24px; flex-direction: row; gap: 24px; }
+      .stat-divider { display: none; }
+      .section { padding: 40px 20px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; padding: 40px 20px; gap: 24px; }
+      .footer-right { align-items: flex-start; }
+      .currently-strip { padding: 13px 20px; }
+    }
+  </style>
+</head>
+<body>
 
-  .footer { padding: 52px 48px; background: #0D1B2A; border-top: 0.5px solid #1A2E42; display: flex; align-items: flex-start; justify-content: space-between; gap: 48px; }
-  .footer-left { display: flex; flex-direction: column; gap: 12px; }
-  .footer-logo { font-size: 13px; font-weight: 500; color: #E8D5A3; letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--font-serif); }
-  .footer-desc { font-size: 13px; color: #3A5470; line-height: 1.7; max-width: 280px; }
-  .footer-links { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
-  .footer-link { font-size: 12px; color: #4A6A88; letter-spacing: 0.04em; cursor: pointer; transition: color 0.15s; text-decoration: none; }
-  .footer-link:hover { color: #E8D5A3; }
-  .footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
-  .about-btn { padding: 12px 28px; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; background: transparent; color: #E8D5A3; border: 0.5px solid #2A4A64; border-radius: 1px; cursor: pointer; transition: border-color 0.15s; }
-  .about-btn:hover { border-color: #E8D5A3; }
-  .footer-copy { font-size: 11px; color: #2A4060; letter-spacing: 0.06em; }
-</style>
-
-<h2 class="sr-only">realimpact.dev v5 — personal quote updated</h2>
-
-<div class="page">
-
-  <nav class="nav">
-    <span class="nav-logo">Real Impact</span>
-    <div class="nav-right">
-      <div class="nav-item">
-        <button class="nav-btn" onclick="toggleMenu('apps-menu', this)">Apps <span class="nav-caret"></span></button>
-        <div class="dropdown" id="apps-menu">
-          <span class="dropdown-label">My Apps</span>
-          <span class="dropdown-item">App name one</span>
-          <span class="dropdown-item">App name two</span>
-          <span class="dropdown-item">App name three</span>
-        </div>
-      </div>
-      <div class="nav-item">
-        <button class="nav-btn" onclick="toggleMenu('projects-menu', this)">Projects <span class="nav-caret"></span></button>
-        <div class="dropdown" id="projects-menu">
-          <span class="dropdown-label">My Projects</span>
-          <span class="dropdown-item">Project name one</span>
-          <span class="dropdown-item">Project name two</span>
-        </div>
-      </div>
-      <div class="nav-item">
-        <button class="nav-btn" onclick="toggleMenu('impact-menu', this)">Impact <span class="nav-caret"></span></button>
-        <div class="dropdown" id="impact-menu">
-          <span class="dropdown-label">Contributions</span>
-          <span class="dropdown-item">Open source work</span>
-          <span class="dropdown-item">Community projects</span>
-          <span class="dropdown-item">Research</span>
-        </div>
-      </div>
-      <div class="nav-item">
-        <button class="nav-btn">About</button>
+<nav class="nav">
+  <span class="nav-logo">Real Impact</span>
+  <div class="nav-right">
+    <div class="nav-item">
+      <button class="nav-btn" onclick="toggleMenu('apps-menu', this)">Apps <span class="nav-caret"></span></button>
+      <div class="dropdown" id="apps-menu">
+        <span class="dropdown-label">My Apps</span>
+        <span class="dropdown-item">[App name one]</span>
+        <span class="dropdown-item">[App name two]</span>
+        <span class="dropdown-item">[App name three]</span>
       </div>
     </div>
-  </nav>
-
-  <div class="hero-img">
-    <p class="hero-img-label">Hero image</p>
-    <p class="hero-img-sub">Replace with your photo or artwork</p>
-  </div>
-
-  <div class="currently-strip">
-    <div class="strip-dot"></div>
-    <span class="strip-label">Currently</span>
-    <span class="strip-text">Building <em>[your current project]</em> — in progress</span>
-  </div>
-
-  <div class="hero">
-    <div class="hero-left">
-      <p class="hero-eyebrow">AI Developer · Builder · Contributor</p>
-      <h1 class="hero-name">Hi, I'm<br><span>JS</span></h1>
-      <p class="hero-philosophy">"Everyone's racing to build the next thing. I'd rather be one of the people making sure we're headed somewhere worth going."</p>
-      <p class="hero-tagline"><em>Real Impact</em> is the standard I hold my work to. Every app, project, and contribution has to matter to someone — otherwise, what's the point?</p>
-      <button class="btn-navy">About me →</button>
+    <div class="nav-item">
+      <button class="nav-btn" onclick="toggleMenu('projects-menu', this)">Projects <span class="nav-caret"></span></button>
+      <div class="dropdown" id="projects-menu">
+        <span class="dropdown-label">My Projects</span>
+        <span class="dropdown-item">[Project name one]</span>
+        <span class="dropdown-item">[Project name two]</span>
+      </div>
     </div>
-    <div class="hero-right">
-      <div class="stat">
-        <span class="stat-num">3</span>
-        <span class="stat-label">Apps launched</span>
+    <div class="nav-item">
+      <button class="nav-btn" onclick="toggleMenu('impact-menu', this)">Impact <span class="nav-caret"></span></button>
+      <div class="dropdown" id="impact-menu">
+        <span class="dropdown-label">Contributions</span>
+        <span class="dropdown-item">Open source work</span>
+        <span class="dropdown-item">Community projects</span>
+        <span class="dropdown-item">Research</span>
       </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">2</span>
-        <span class="stat-label">Active projects</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">3</span>
-        <span class="stat-label">Contributions</span>
-      </div>
+    </div>
+    <div class="nav-item">
+      <button class="nav-btn">About</button>
     </div>
   </div>
+</nav>
 
-  <div class="section">
-    <div class="section-header">
-      <span class="section-label">Apps</span>
-      <span class="section-link">View all →</span>
+<div class="hero-img">
+  <p class="hero-img-label">Hero image</p>
+  <p class="hero-img-sub">Replace with your photo or artwork</p>
+</div>
+
+<div class="currently-strip">
+  <div class="strip-dot"></div>
+  <span class="strip-label">Currently</span>
+  <span class="strip-text">Building <em>[your current project]</em> — in progress</span>
+</div>
+
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">AI Developer · Builder · Contributor</p>
+    <h1 class="hero-name">Hi, I'm<br><span>JS</span></h1>
+    <p class="hero-philosophy">"Everyone's racing to build the next thing. I'd rather be one of the people making sure we're headed somewhere worth going."</p>
+    <p class="hero-tagline"><em>Real Impact</em> is the standard I hold my work to. Every app, project, and contribution has to matter to someone — otherwise, what's the point?</p>
+    <button class="btn-navy">About me →</button>
+  </div>
+  <div class="hero-right">
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Apps launched</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num">2</span><span class="stat-label">Active projects</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Contributions</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="section-label">Apps</span>
+    <span class="section-link">View all →</span>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <span class="card-eyebrow">App · [Platform]</span>
+      <h3>[App name]</h3>
+      <p>[Short description of what it does and who it helps.]</p>
+      <div class="card-tags"><span class="tag placeholder">[Language]</span><span class="tag placeholder">[Framework]</span></div>
+      <div class="card-footer"><span class="card-meta">[Year]</span><span class="card-arrow">→</span></div>
     </div>
-    <div class="grid-3">
-      <div class="card">
-        <span class="card-eyebrow">App · [Platform]</span>
-        <h3>[App name]</h3>
-        <p>[Short description of what it does and who it helps.]</p>
-        <div class="card-tags">
-          <span class="tag placeholder">[Language]</span>
-          <span class="tag placeholder">[Framework]</span>
-        </div>
-        <div class="card-footer"><span class="card-meta">[Year]</span><span class="card-arrow">→</span></div>
-      </div>
-      <div class="card">
-        <span class="card-eyebrow">App · [Platform]</span>
-        <h3>[App name]</h3>
-        <p>[Short description of what it does and who it helps.]</p>
-        <div class="card-tags">
-          <span class="tag placeholder">[Language]</span>
-          <span class="tag placeholder">[Framework]</span>
-        </div>
-        <div class="card-footer"><span class="card-meta">[Year]</span><span class="card-arrow">→</span></div>
-      </div>
-      <div class="card">
-        <span class="card-eyebrow">App · [Platform]</span>
-        <h3>[App name]</h3>
-        <p>[Short description of what it does and who it helps.]</p>
-        <div class="card-tags">
-          <span class="tag placeholder">[Language]</span>
-          <span class="tag placeholder">[Framework]</span>
-        </div>
-        <div class="card-footer"><span class="card-meta">[Year]</span><span class="card-arrow">→</span></div>
-      </div>
+    <div class="card">
+      <span class="card-eyebrow">App · [Platform]</span>
+      <h3>[App name]</h3>
+      <p>[Short description of what it does and who it helps.]</p>
+      <div class="card-tags"><span class="tag placeholder">[Language]</span><span class="tag placeholder">[Framework]</span></div>
+      <div class="card-footer"><span class="card-meta">[Year]</span><span class="card-arrow">→</span></div>
+    </div>
+    <div class="card">
+      <span class="card-eyebrow">App · [Platform]</span>
+      <h3>[App name]</h3>
+      <p>[Short description of what it does and who it helps.]</p>
+      <div class="card-tags"><span class="tag placeholder">[Language]</span><span class="tag placeholder">[Framework]</span></div>
+      <div class="card-footer"><span class="card-meta">[Year]</span><span class="card-arrow">→</span></div>
     </div>
   </div>
+</div>
 
-  <div class="section">
-    <div class="section-header">
-      <span class="section-label">Projects</span>
-      <span class="section-link">View all →</span>
+<div class="section">
+  <div class="section-header">
+    <span class="section-label">Projects</span>
+    <span class="section-link">View all →</span>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <span class="card-eyebrow">Project · [Type]</span>
+      <h3>[Project name]</h3>
+      <p>[What you built, what problem it solves, what you learned.]</p>
+      <div class="card-tags"><span class="tag placeholder">[Language]</span><span class="tag placeholder">[Tool]</span></div>
+      <div class="card-footer"><span class="card-meta">[Year] · Ongoing</span><span class="card-arrow">→</span></div>
     </div>
-    <div class="grid-2">
-      <div class="card">
-        <span class="card-eyebrow">Project · [Type]</span>
-        <h3>[Project name]</h3>
-        <p>[What you built, what problem it solves, what you learned.]</p>
-        <div class="card-tags">
-          <span class="tag placeholder">[Language]</span>
-          <span class="tag placeholder">[Tool]</span>
-        </div>
-        <div class="card-footer"><span class="card-meta">[Year] · Ongoing</span><span class="card-arrow">→</span></div>
-      </div>
-      <div class="card">
-        <span class="card-eyebrow">Project · [Type]</span>
-        <h3>[Project name]</h3>
-        <p>[What you built, what problem it solves, what you learned.]</p>
-        <div class="card-tags">
-          <span class="tag placeholder">[Language]</span>
-          <span class="tag placeholder">[Tool]</span>
-        </div>
-        <div class="card-footer"><span class="card-meta">[Year]</span><span class="card-arrow">→</span></div>
-      </div>
+    <div class="card">
+      <span class="card-eyebrow">Project · [Type]</span>
+      <h3>[Project name]</h3>
+      <p>[What you built, what problem it solves, what you learned.]</p>
+      <div class="card-tags"><span class="tag placeholder">[Language]</span><span class="tag placeholder">[Tool]</span></div>
+      <div class="card-footer"><span class="card-meta">[Year]</span><span class="card-arrow">→</span></div>
     </div>
   </div>
+</div>
 
-  <div class="section">
-    <div class="section-header">
-      <span class="section-label">Impact</span>
-      <span class="section-link">View all →</span>
+<div class="section">
+  <div class="section-header">
+    <span class="section-label">Impact</span>
+    <span class="section-link">View all →</span>
+  </div>
+  <div class="impact-list">
+    <div class="impact-item">
+      <span class="impact-num">01</span>
+      <div class="impact-body"><h4>[Contribution title]</h4><p>[What you did, where, and the tangible outcome it created.]</p></div>
+      <span class="impact-pill pill-os">Open source</span>
     </div>
-    <div class="impact-list">
-      <div class="impact-item">
-        <span class="impact-num">01</span>
-        <div class="impact-body">
-          <h4>[Contribution title]</h4>
-          <p>[What you did, where, and the tangible outcome it created.]</p>
-        </div>
-        <span class="impact-pill pill-os">Open source</span>
-      </div>
-      <div class="impact-item">
-        <span class="impact-num">02</span>
-        <div class="impact-body">
-          <h4>[Contribution title]</h4>
-          <p>[What you did, where, and the tangible outcome it created.]</p>
-        </div>
-        <span class="impact-pill pill-community">Community</span>
-      </div>
-      <div class="impact-item">
-        <span class="impact-num">03</span>
-        <div class="impact-body">
-          <h4>[Contribution title]</h4>
-          <p>[What you did, where, and the tangible outcome it created.]</p>
-        </div>
-        <span class="impact-pill pill-research">Research</span>
-      </div>
+    <div class="impact-item">
+      <span class="impact-num">02</span>
+      <div class="impact-body"><h4>[Contribution title]</h4><p>[What you did, where, and the tangible outcome it created.]</p></div>
+      <span class="impact-pill pill-community">Community</span>
+    </div>
+    <div class="impact-item">
+      <span class="impact-num">03</span>
+      <div class="impact-body"><h4>[Contribution title]</h4><p>[What you did, where, and the tangible outcome it created.]</p></div>
+      <span class="impact-pill pill-research">Research</span>
     </div>
   </div>
+</div>
 
-  <div class="footer">
-    <div class="footer-left">
-      <span class="footer-logo">Real Impact</span>
-      <p class="footer-desc">Software built with intention. Every project, contribution, and line of code exists to create something that genuinely matters.</p>
-    </div>
-    <div class="footer-links">
-      <span class="footer-link">jisulee1276@gmail.com</span>
-      <span class="footer-link">github.com/jsimpact30</span>
-      <span class="footer-link">realimpact.dev</span>
-    </div>
-    <div class="footer-right">
-      <button class="about-btn">About me →</button>
-      <span class="footer-copy">© 2025 JS</span>
-    </div>
+<div class="footer">
+  <p class="footer-desc">Software built with intention. Every project, contribution, and line of code exists to create something that genuinely matters.</p>
+  <div class="footer-right">
+    <a class="footer-link" href="https://github.com/jsimpact30">github.com/jsimpact30</a>
+    <button class="about-btn">About me →</button>
+    <span class="footer-copy">© 2025 JS</span>
   </div>
-
 </div>
 
 <script>
@@ -437,10 +275,7 @@
     const isOpen = target.classList.contains('open');
     all.forEach(d => d.classList.remove('open'));
     allBtns.forEach(b => b.classList.remove('active'));
-    if (!isOpen) {
-      target.classList.add('open');
-      btn.classList.add('active');
-    }
+    if (!isOpen) { target.classList.add('open'); btn.classList.add('active'); }
   }
   document.addEventListener('click', function(e) {
     if (!e.target.closest('.nav-item')) {
@@ -449,3 +284,5 @@
     }
   });
 </script>
+</body>
+</html>
