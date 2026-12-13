@@ -30,6 +30,8 @@
     .section p:last-child { margin-bottom: 0; }
     .todo, .section p.todo { color: #B0A890; font-style: italic; }
 
+    .day + .day { margin-top: 44px; padding-top: 36px; border-top: 0.5px solid #D6CEBC; }
+    .day-date { font-size: 17px; font-weight: 500; color: #0D1B2A; letter-spacing: -0.01em; margin-bottom: 16px; padding-left: 12px; border-left: 2px solid #C9A84C; line-height: 1.2; }
     .photos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
     .photo { margin: 0; }
     .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 0.5px solid #D6CEBC; }
@@ -87,25 +89,31 @@
   <p class="todo">[One or two honest sentences. What surprised you? What would you do differently next time?]</p>
 </div>
 
-<!-- ============ PHOTOS ============
-     How to add a photo:
-     1. Upload the photo into the "images" folder on GitHub (Add file > Upload files).
-     2. Replace one <div class="photo-empty">...</div> line below with:
-        <img src="images/YOUR-FILE-NAME.jpg" alt="Short description of the photo">
-     3. Change the caption text under it.
-     ================================ -->
+<!-- ============ PHOTOS, BY DATE ============
+     Each day is one <div class="day"> block: the date first, then that day's photos.
+     To add a new day:
+     1. Upload the photos into the "images" folder on GitHub (Add file > Upload files).
+     2. Copy one whole <div class="day"> ... </div> block and paste it under the last one.
+     3. Change the date, the file names, the alt text and the captions.
+     The certificate goes in its own block at the very end.
+     ========================================== -->
 <div class="section">
   <span class="section-label">Photos</span>
-  <div class="photos">
-    <figure class="photo">
-      <img src="images/helping-hands-door.jpg" alt="Paper sign on a glass door for the Saturday English Club">
-      <figcaption>[Caption for photo 1]</figcaption>
-    </figure>
-    <figure class="photo">
-      <img src="images/helping-hands-class.jpg" alt="Two volunteer teachers standing in front of four students seated at a table">
-      <figcaption>[Caption for photo 2]</figcaption>
-    </figure>
+
+  <div class="day">
+    <h3 class="day-date">Oct 3, 2026</h3>
+    <div class="photos">
+      <figure class="photo">
+        <img src="images/helping-hands-door.jpg" alt="Paper sign on a glass door for the Saturday English Club">
+        <figcaption>[Caption for photo 1]</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="images/helping-hands-class.jpg" alt="Two volunteer teachers standing in front of four students seated at a table">
+        <figcaption>[Caption for photo 2]</figcaption>
+      </figure>
+    </div>
   </div>
+
 </div>
 
 <div class="footer">
