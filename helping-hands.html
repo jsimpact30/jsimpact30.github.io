@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teaching English · Helping Hands | Real Impact</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Georgia, serif; background: #F8F4EA; color: #0D1B2A; }
+
+    .nav { padding: 0 48px; display: flex; align-items: center; justify-content: space-between; background: #0D1B2A; border-bottom: 0.5px solid #1A2E42; }
+    .nav-logo { font-size: 13px; font-weight: 500; color: #E8D5A3; letter-spacing: 0.1em; text-transform: uppercase; padding: 20px 0; text-decoration: none; }
+    .nav-back { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #7A9AB8; text-decoration: none; padding: 20px 0; transition: color 0.15s; }
+    .nav-back:hover { color: #E8D5A3; }
+
+    .page-head { padding: 64px 48px 48px; border-bottom: 0.5px solid #D6CEBC; }
+    .eyebrow { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #C9A84C; font-weight: 500; }
+    .title { font-size: 36px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; margin-top: 16px; }
+    .title span { color: #1A4A7A; }
+    .pill { display: inline-block; margin-top: 20px; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 1px; background: #D8EAD8; color: #1C4A2A; }
+
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1px; background: #D6CEBC; border-bottom: 0.5px solid #D6CEBC; }
+    .fact { background: #F8F4EA; padding: 24px 48px; display: flex; flex-direction: column; gap: 6px; }
+    .fact-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #9A9280; font-weight: 500; }
+    .fact-value { font-size: 15px; font-weight: 500; }
+
+    .section { padding: 48px; border-bottom: 0.5px solid #D6CEBC; }
+    .section-label { display: block; font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #9A9280; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 0.5px solid #D6CEBC; }
+    .section p { font-size: 15px; color: #4A4438; line-height: 1.8; max-width: 640px; margin-bottom: 14px; }
+    .section p:last-child { margin-bottom: 0; }
+    .todo, .section p.todo { color: #B0A890; font-style: italic; }
+
+    .photos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .photo { margin: 0; }
+    .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 0.5px solid #D6CEBC; }
+    .photo-empty { width: 100%; aspect-ratio: 4 / 3; border: 0.5px solid #D6CEBC; background: #EAE4D6; background-image: repeating-linear-gradient(45deg, transparent, transparent 14px, rgba(13,27,42,0.04) 14px, rgba(13,27,42,0.04) 28px); display: flex; align-items: center; justify-content: center; font-size: 11px; color: #B0A890; letter-spacing: 0.08em; text-transform: uppercase; }
+    .photo figcaption { font-size: 12px; color: #9A8E78; margin-top: 8px; font-style: italic; }
+
+    .footer { padding: 40px 48px; background: #0D1B2A; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer a { font-size: 12px; color: #7A9AB8; letter-spacing: 0.04em; text-decoration: none; transition: color 0.15s; }
+    .footer a:hover { color: #E8D5A3; }
+    .footer-copy { font-size: 11px; color: #2A4060; letter-spacing: 0.06em; }
+
+    @media (max-width: 768px) {
+      .nav { padding: 0 20px; }
+      .page-head { padding: 40px 20px 32px; }
+      .title { font-size: 28px; }
+      .facts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .fact { padding: 20px; }
+      .section { padding: 36px 20px; }
+      .photos { grid-template-columns: 1fr; }
+      .footer { padding: 32px 20px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="index.html">Real Impact</a>
+  <a class="nav-back" href="index.html">← Back to home</a>
+</nav>
+
+<header class="page-head">
+  <p class="eyebrow">Impact · 01</p>
+  <h1 class="title">Teaching English · <span>Helping Hands</span></h1>
+  <span class="pill">Community</span>
+</header>
+
+<!-- ============ QUICK FACTS: change the text inside fact-value ============ -->
+<div class="facts">
+  <div class="fact"><span class="fact-label">Role</span><span class="fact-value">Volunteer English Teacher</span></div>
+  <div class="fact"><span class="fact-label">Program</span><span class="fact-value">Helping Hands</span></div>
+  <div class="fact"><span class="fact-label">Duration</span><span class="fact-value">5 weeks</span></div>
+  <div class="fact"><span class="fact-label">When</span><span class="fact-value todo">[Month Year]</span></div>
+</div>
+
+<!-- ============ WHAT I DID: replace the [bracket] text with your own words ============ -->
+<div class="section">
+  <span class="section-label">What I did</span>
+  <p class="todo">[Who did you teach, and where? What did a normal class look like?]</p>
+  <p class="todo">[What did you prepare or make for the classes?]</p>
+</div>
+
+<!-- ============ WHAT I LEARNED: replace the [bracket] text with your own words ============ -->
+<div class="section">
+  <span class="section-label">What I learned</span>
+  <p class="todo">[One or two honest sentences. What surprised you? What would you do differently next time?]</p>
+</div>
+
+<!-- ============ PHOTOS ============
+     How to add a photo:
+     1. Upload the photo into the "images" folder on GitHub (Add file > Upload files).
+     2. Replace one <div class="photo-empty">...</div> line below with:
+        <img src="images/YOUR-FILE-NAME.jpg" alt="Short description of the photo">
+     3. Change the caption text under it.
+     ================================ -->
+<div class="section">
+  <span class="section-label">Photos</span>
+  <div class="photos">
+    <figure class="photo">
+      <div class="photo-empty">Photo 1</div>
+      <figcaption>[Caption for photo 1]</figcaption>
+    </figure>
+    <figure class="photo">
+      <div class="photo-empty">Photo 2</div>
+      <figcaption>[Caption for photo 2]</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="footer">
+  <a href="index.html">← Back to Real Impact</a>
+  <span class="footer-copy">© 2026 JS</span>
+</div>
+
+</body>
+</html>
